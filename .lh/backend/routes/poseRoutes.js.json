@@ -1,0 +1,22 @@
+{
+    "sourceFile": "backend/routes/poseRoutes.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1765110188393,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1765110426684,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -0,0 +1,72 @@\n+const express = require('express');\n+const router = express.Router();\n+const upload = require('../middleware/upload');\n+const { protect, optionalAuth } = require('../middleware/auth');\n+const {\n+  extractPose,\n+  getPoseById,\n+  getAllPoses,\n+  getPoseByImageId,\n+  deletePose\n+} = require('../controllers/poseController');\n+\n+/**\n+ * @route   GET /api/poses/test or /api/pose/test\n+ * @desc    Test endpoint to verify connectivity\n+ * @access  Public\n+ */\n+router.get('/test', (req, res) => {\n+  res.json({ \n+    success: true, \n+    message: 'Pose routes are working!',\n+    endpoints: [\n+      'POST /api/pose/extract',\n+      'POST /api/poses/extract',\n+      'POST /api/poses/extract-pose'\n+    ]\n+  });\n+});\n+\n+/**\n+ * @route   POST /api/poses/extract-pose\n+ * @desc    Upload image and extract pose using MediaPipe\n+ * @access  Public (temporarily for development without SQL DB)\n+ */\n+router.post('/extract-pose', optionalAuth, upload.single('image'), extractPose);\n+\n+/**\n+ * @route   POST /api/poses/extract (alternative endpoint for compatibility)\n+ * @desc    Upload image and extract pose using MediaPipe\n+ * @access  Public\n+ */\n+router.post('/extract', optionalAuth, upload.single('image'), extractPose);\n+\n+/**\n+ * @route   GET /api/poses\n+ * @desc    Get all pose data with pagination\n+ * @access  Public\n+ */\n+router.get('/', getAllPoses);\n+\n+/**\n+ * @route   GET /api/poses/image/:imageId\n+ * @desc    Get pose data by MongoDB image ID\n+ * @access  Public\n+ */\n+router.get('/image/:imageId', getPoseByImageId);\n+\n+/**\n+ * @route   GET /api/poses/:id\n+ * @desc    Get pose data by SQL record ID (integer)\n+ * @access  Public\n+ */\n+router.get('/:id', getPoseById);\n+\n+/**\n+ * @route   DELETE /api/poses/:id\n+ * @desc    Delete pose data and associated image\n+ * @access  Public\n+ */\n+router.delete('/:id', deletePose);\n+\n+module.exports = router;\n"
+                }
+            ],
+            "date": 1765110188393,
+            "name": "Commit-0",
+            "content": "const express = require('express');\nconst router = express.Router();\nconst upload = require('../middleware/upload');\nconst { protect, optionalAuth } = require('../middleware/auth');\nconst {\n  extractPose,\n  getPoseById,\n  getAllPoses,\n  getPoseByImageId,\n  deletePose\n} = require('../controllers/poseController');\n\n/**\n * @route   POST /api/poses/extract-pose\n * @desc    Upload image and extract pose using MediaPipe\n * @access  Public (temporarily for development without SQL DB)\n */\nrouter.post('/extract-pose', optionalAuth, upload.single('image'), extractPose);\n\n/**\n * @route   POST /api/poses/extract (alternative endpoint for compatibility)\n * @desc    Upload image and extract pose using MediaPipe\n * @access  Public\n */\nrouter.post('/extract', optionalAuth, upload.single('image'), extractPose);\n\n/**\n * @route   GET /api/poses\n * @desc    Get all pose data with pagination\n * @access  Public\n */\nrouter.get('/', getAllPoses);\n\n/**\n * @route   GET /api/poses/image/:imageId\n * @desc    Get pose data by MongoDB image ID\n * @access  Public\n */\nrouter.get('/image/:imageId', getPoseByImageId);\n\n/**\n * @route   GET /api/poses/:id\n * @desc    Get pose data by SQL record ID (integer)\n * @access  Public\n */\nrouter.get('/:id', getPoseById);\n\n/**\n * @route   DELETE /api/poses/:id\n * @desc    Delete pose data and associated image\n * @access  Public\n */\nrouter.delete('/:id', deletePose);\n\nmodule.exports = router;\n"
+        }
+    ]
+}

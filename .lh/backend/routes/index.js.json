@@ -1,0 +1,18 @@
+{
+    "sourceFile": "backend/routes/index.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1765110188400,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1765110188400,
+            "name": "Commit-0",
+            "content": "const express = require('express');\nconst router = express.Router();\n\n// Import route modules\nconst poseRoutes = require('./poseRoutes');\nconst userRoutes = require('./userRoutes');\nconst backupRoutes = require('./backupRoutes');\nconst imageRoutes = require('./imageRoutes');\n\n// Use routes\nrouter.use('/poses', poseRoutes);\nrouter.use('/pose', poseRoutes); // Alternative singular route for compatibility\nrouter.use('/users', userRoutes);\nrouter.use('/backup', backupRoutes);\nrouter.use('/images', imageRoutes);\n\n// Default API route\nrouter.get('/', (req, res) => {\n  res.json({ \n    success: true,\n    message: 'POSEIFY API',\n    version: '1.0.0',\n    endpoints: {\n      health: '/health',\n      auth: {\n        register: 'POST /api/users/register',\n        login: 'POST /api/users/login',\n        profile: 'GET /api/users/me',\n        updateProfile: 'PUT /api/users/me',\n        changePassword: 'PUT /api/users/change-password',\n        myImages: 'GET /api/users/me/images',\n        myPoses: 'GET /api/users/me/poses',\n        deleteAccount: 'DELETE /api/users/me'\n      },\n      poses: {\n        extractPose: 'POST /api/poses/extract-pose',\n        getAllPoses: 'GET /api/poses',\n        getPoseById: 'GET /api/poses/:id',\n        getPoseByImageId: 'GET /api/poses/image/:imageId',\n        deletePose: 'DELETE /api/poses/:id'\n      },\n      images: {\n        getAllImages: 'GET /api/images',\n        getImageById: 'GET /api/images/:id',\n        deleteImage: 'DELETE /api/images/:id'\n      },\n      backup: {\n        create: 'POST /api/backup/create',\n        list: 'GET /api/backup/list',\n        download: 'GET /api/backup/download/:filename',\n        delete: 'DELETE /api/backup/:filename'\n      }\n    }\n  });\n});\n\nmodule.exports = router;\n"
+        }
+    ]
+}

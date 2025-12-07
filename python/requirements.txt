@@ -1,0 +1,15 @@
+# Python Requirements for POSEIFY Pose Extraction
+
+# Computer Vision and ML
+opencv-python-headless==4.10.0.84
+mediapipe==0.10.14
+numpy==1.26.4
+protobuf==3.20.3
+
+# Optional: For advanced processing
+# pillow>=10.0.0
+# scikit-learn>=1.3.0
+# tensorflow>=2.15.0
+
+# Utilities
+# python-dotenv>=1.0.0
